@@ -1,14 +1,29 @@
-package com.cramer._551_pokedex;
+package com.cramer._551_pokedex.controller;
 
-import javafx.fxml.FXML;
-import javafx.scene.control.Label;
+import com.cramer._551_pokedex.view.DetailViewController;
+import com.cramer._551_pokedex.view.PokedexViewController;
+import com.cramer._551_pokedex.view.ViewManager;
+import com.cramer._551_pokedex.view.ViewType;
 
-public class HelloController {
-    @FXML
-    private Label welcomeText;
+public class MainController {
 
-    @FXML
-    protected void onHelloButtonClick() {
-        welcomeText.setText("Welcome to JavaFX Application!");
+    private final ViewManager viewManager;
+
+    public MainController(ViewManager viewManager){
+        this.viewManager = viewManager;
+    }
+
+    public void showPokedex(){
+        PokedexViewController pokedexViewController =
+                viewManager.showView(ViewType.POKEDEX, PokedexViewController.class);
+        pokedexViewController.setMainController(this);
+        pokedexViewController.loadPokemon();
+    }
+
+    public void showDetails(String name, String type){
+        DetailViewController detailViewController =
+                viewManager.showView(ViewType.DETAIL, DetailViewController.class);
+        detailViewController.setMainController(this);
+        detailViewController.showPokemon(name, type);
     }
 }

@@ -1,16 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.cramer._551_pokedex.controller.MainController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.cramer._551_pokedex.view.DetailViewController"
+      spacing="15"
+      alignment="CENTER"
+      style="-fx-padding: 30;">
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
+    <Button text="Zurück zur Übersicht"
+            onAction="#showPokedex"/>
+
+    <Label fx:id="nameLabel"
+           text="Pokémon-Name"
+           style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+
+    <Label fx:id="typeLabel"
+           text="Typ: -"
+           style="-fx-font-size: 18px;"/>
+
 </VBox>
